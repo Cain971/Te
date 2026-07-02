@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quinta Esencia — Catálogo 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #18120e;
+  --ink2:   #2e2218;
+  --paper:  #f5efe6;
+  --p2:     #ede4d6;
+  --p3:     #dfd3be;
+  --gold:   #c49a3c;
+  --gold2:  #9a7422;
+  --muted:  #7a6a56;
+  --faint:  #c0ae90;
+  --white:  #fffdf8;
+  --panel:  390px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh}
+
+/* HEADER */
+.hdr{background:var(--ink);height:54px;display:flex;align-items:center;padding:0 28px;gap:14px;position:sticky;top:0;z-index:300;border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;color:#fff;white-space:nowrap}
+.logo em{font-style:italic;color:var(--gold)}
+.hdr-search{flex:1;max-width:220px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:6px 12px;color:#fff;font-family:'DM Sans',sans-serif;font-size:12.5px;outline:none;transition:border-color .15s}
+.hdr-search::placeholder{color:rgba(255,255,255,.3)}
+.hdr-search:focus{border-color:var(--gold)}
+.cart-btn{display:flex;align-items:center;gap:6px;background:var(--gold2);color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:background .12s;margin-left:auto}
+.cart-btn:hover{background:var(--gold)}
+.cart-n{background:#fff;color:var(--gold2);border-radius:10px;padding:0 5px;font-size:11px;font-weight:500;min-width:18px;text-align:center}
+
+/* FILTER BAR */
+.fbar{background:var(--ink2);padding:9px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:54px;z-index:290;border-bottom:1px solid rgba(255,255,255,.05)}
+.fc{padding:4px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.15);font-size:11.5px;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,.45);background:transparent;cursor:pointer;transition:all .12s;white-space:nowrap}
+.fc:hover{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.3)}
+.fc.on{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:500}
+.fsep{width:1px;height:16px;background:rgba(255,255,255,.12);margin:0 3px;flex-shrink:0}
+
+/* SUBFILTER */
+.sfbar{background:var(--p2);padding:7px 28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--p3)}
+.sfl{font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-right:2px}
+.sc{padding:3px 9px;border-radius:12px;border:1px solid var(--faint);font-size:11px;font-family:'DM Sans',sans-serif;color:var(--muted);background:transparent;cursor:pointer;transition:all .12s}
+.sc:hover{border-color:var(--gold2);color:var(--gold2)}
+.sc.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sfsep{width:1px;height:14px;background:var(--faint);margin:0 8px;flex-shrink:0}
+
+/* BODY */
+.body{display:flex;height:calc(100vh - 54px - 37px - 36px);overflow:hidden}
+
+/* GRID AREA */
+.ga{flex:1;min-width:0;overflow-y:auto;padding:18px 22px 40px}
+.rline{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--muted);margin-bottom:14px;letter-spacing:.03em}
+.rline strong{color:var(--ink)}
+.sh{display:flex;align-items:center;gap:9px;margin:18px 0 9px}
+.sh:first-child{margin-top:0}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sname{font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.sline{flex:1;height:1px;background:var(--p3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:9px;margin-bottom:4px}
+
+/* CARD */
+.card{background:var(--white);border:1.5px solid var(--p3);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .14s,transform .12s,box-shadow .14s;display:flex;flex-direction:column;position:relative;user-select:none}
+.card:hover{border-color:var(--faint);transform:translateY(-2px);box-shadow:0 6px 18px rgba(24,18,14,.09)}
+.card.active{border-color:var(--gold) !important;box-shadow:0 0 0 2px rgba(196,154,60,.20) !important}
+.cstripe{height:3px;flex-shrink:0}
+.cbody{padding:11px 13px 10px;flex:1;display:flex;flex-direction:column}
+.ctype{font-family:'DM Mono',monospace;font-size:8.5px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.cname{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;line-height:1.2;color:var(--ink);margin-bottom:5px}
+.cdesc{font-size:11px;color:var(--muted);line-height:1.45;flex:1;margin-bottom:9px}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.cprice{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--ink)}
+.cbadges{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.cafbadge{font-size:9.5px;padding:2px 6px;border-radius:4px;font-weight:500;font-family:'DM Mono',monospace;white-space:nowrap}
+.caf-alta{background:#fce8e8;color:#8b1a1a}
+.caf-media{background:#fef3e2;color:#7a4500}
+.caf-baja{background:#eaf5e8;color:#2a5a1a}
+.caf-none{background:#e6f3ef;color:#0a4a35}
+.spbadge{font-size:9px;padding:2px 6px;border-radius:4px;background:#eeedfe;color:#534ab7;font-family:'DM Mono',monospace}
+.check-mark{position:absolute;top:7px;right:7px;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#fff;font-size:9px;display:none;align-items:center;justify-content:center;font-weight:700}
+.card.in-cart .check-mark{display:flex}
+
+.empty-s{grid-column:1/-1;padding:50px 20px;text-align:center;color:var(--muted)}
+.empty-s p{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;margin-top:8px}
+
+/* PANEL */
+.panel{width:var(--panel);flex-shrink:0;border-left:1px solid var(--p3);display:flex;flex-direction:column;background:var(--white);overflow:hidden}
+.panel-ph{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;text-align:center;color:var(--faint)}
+.panel-ph-icon{font-family:'Cormorant Garamond',serif;font-size:56px;font-style:italic;color:var(--p3);line-height:1}
+.panel-ph p{font-size:12.5px;color:var(--faint);line-height:1.6}
+.panel-detail{display:none;flex-direction:column;height:100%;overflow:hidden}
+.panel-detail.show{display:flex}
+
+.pdbanner{height:5px;flex-shrink:0}
+.pdhead{padding:16px 20px 13px;border-bottom:1px solid var(--p2);flex-shrink:0}
+.pdtype{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.13em;margin-bottom:3px}
+.pdname{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:300;line-height:1.1;color:var(--ink);margin-bottom:7px}
+.pdtags{display:flex;gap:5px;flex-wrap:wrap}
+.ptag{font-size:10.5px;padding:2px 8px;border-radius:10px;border:1px solid var(--p3);color:var(--muted);background:var(--paper)}
+
+.pdscroll{flex:1;overflow-y:auto;padding:14px 20px 16px}
+
+.psect{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:var(--faint);margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.psect::after{content:'';flex:1;height:1px;background:var(--p2)}
+.psect:first-child{margin-top:0}
+
+/* Descripción */
+.pdesc-text{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:4px;font-style:italic}
+
+/* Flavors */
+.fchips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:2px}
+.fchip{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--p2);color:var(--muted);border:1px solid var(--p3);font-family:'Cormorant Garamond',serif;font-style:italic}
+
+/* Brew */
+.brew-g{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:2px}
+.brow{background:var(--paper);border:1px solid var(--p3);border-radius:7px;padding:9px 11px}
+.blab{font-family:'DM Mono',monospace;font-size:8.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);margin-bottom:2px}
+.bval{font-size:13px;font-weight:500;color:var(--ink)}
+.bval.acc{color:var(--gold2)}
+
+/* Health */
+.hrows{margin-bottom:2px}
+.evrow{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--p2)}
+.evrow:last-child{border-bottom:none}
+.evbadge{font-size:8.5px;font-family:'DM Mono',monospace;letter-spacing:.03em;padding:2px 6px;border-radius:3px;white-space:nowrap;flex-shrink:0;margin-top:1px;font-weight:500}
+.ev-s{background:#d0edda;color:#1a5228}
+.ev-p{background:#fef0c7;color:#7a4f00}
+.ev-t{background:#e8e2d8;color:#5a4e3a}
+.evtext{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* Panel footer */
+.pdfoot{padding:12px 20px;border-top:1px solid var(--p2);display:flex;gap:8px;flex-shrink:0}
+.btn{flex:1;padding:9px 10px;border-radius:7px;font-size:12.5px;font-family:'DM Sans',sans-serif;cursor:pointer;border:none;transition:all .13s}
+.btn-p{background:var(--ink);color:#fff}
+.btn-p:hover{background:var(--ink2)}
+.btn-g{background:transparent;color:var(--muted);border:1px solid var(--faint)}
+.btn-g:hover{background:var(--p2);color:var(--ink)}
+
+/* LEGEND */
+.legend{background:var(--p2);padding:7px 28px;display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--p3)}
+.lgi{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted)}
+.lgd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.lgr{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:middle}
+
+/* CART DRAWER */
+.cart-ov{display:none;position:fixed;inset:0;background:rgba(24,18,14,.4);z-index:490}
+.cart-ov.open{display:block}
+.cart-dr{display:none;position:fixed;top:0;right:0;bottom:0;width:310px;background:var(--white);border-left:1px solid var(--p3);z-index:500;flex-direction:column;box-shadow:-6px 0 28px rgba(24,18,14,.18)}
+.cart-dr.open{display:flex}
+.cdhead{padding:18px 20px 14px;border-bottom:1px solid var(--p3);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.cdtitle{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;color:var(--ink)}
+.cdclose{background:none;border:none;cursor:pointer;font-size:18px;color:var(--muted);padding:4px;line-height:1}
+.cditems{flex:1;overflow-y:auto;padding:10px 20px}
+.cditem{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--p2)}
+.cdd{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.cdi{flex:1}
+.cdn{font-family:'Cormorant Garamond',serif;font-size:14.5px;color:var(--ink);line-height:1.2;margin-bottom:1px}
+.cdt{font-size:10.5px;color:var(--muted)}
+.cdp{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+.cdrm{background:none;border:none;cursor:pointer;color:var(--faint);font-size:17px;padding:2px;line-height:1;transition:color .12s}
+.cdrm:hover{color:#c0392b}
+.cdempty{padding:40px 20px;text-align:center;color:var(--faint);font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic}
+.cdfoot{padding:14px 20px;border-top:1px solid var(--p3);flex-shrink:0}
+.cdtotal{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px}
+.cdtl{font-size:12.5px;color:var(--muted)}
+.cdtv{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ink)}
+.btnfull{width:100%;padding:10px;border-radius:7px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;border:none;background:var(--ink);color:#fff;transition:background .13s}
+.btnfull:hover{background:var(--ink2)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">Quinta <em>Esencia</em></div>
+  <input class="hdr-search" id="srch" type="text" placeholder="Buscar té, sabor, origen…">
+  <button class="cart-btn" id="cartBtn">Mi lista <span class="cart-n" id="cartN">0</span></button>
+</div>
+
+<div class="fbar" id="typeBar">
+  <button class="fc on" data-t="all">Todos</button>
+  <div class="fsep"></div>
+  <button class="fc" data-t="blanco">Blanco</button>
+  <button class="fc" data-t="verde">Verde puro</button>
+  <button class="fc" data-t="verde-arom">Verde arom.</button>
+  <button class="fc" data-t="verde-prem">Verde premium</button>
+  <button class="fc" data-t="negro">Negro</button>
+  <button class="fc" data-t="negro-arom">Negro arom.</button>
+  <button class="fc" data-t="oolong">Oolong</button>
+  <button class="fc" data-t="descaf">Descaf.</button>
+  <div class="fsep"></div>
+  <button class="fc" data-t="rooibos">Rooibos</button>
+  <button class="fc" data-t="frutal">Frutal</button>
+  <button class="fc" data-t="ayurveda">Ayurvédica</button>
+  <button class="fc" data-t="herbal">Herbal</button>
+</div>
+
+<div class="sfbar">
+  <span class="sfl">Cafeína</span>
+  <button class="sc on" data-c="all">Cualquiera</button>
+  <button class="sc" data-c="alta">Alta</button>
+  <button class="sc" data-c="media">Media</button>
+  <button class="sc" data-c="baja">Baja</button>
+  <button class="sc" data-c="none">Sin cafeína</button>
+  <div class="sfsep"></div>
+  <span class="sfl">Precio</span>
+  <button class="sc on" data-p="all">Cualquiera</button>
+  <button class="sc" data-p="eco">S/.29–34</button>
+  <button class="sc" data-p="mid">S/.35–40</button>
+  <button class="sc" data-p="prem">S/.45–65</button>
+</div>
+
+<div class="body">
+  <div class="ga">
+    <div class="rline">Mostrando <strong id="cnt">0</strong> variedades &mdash; haz clic en una tarjeta para ver el perfil completo</div>
+    <div id="gc"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-ph" id="panelPh">
+      <div class="panel-ph-icon">茶</div>
+      <p>Selecciona un té para ver su descripción, perfil de sabor, instrucciones de preparación y evidencia científica.</p>
+    </div>
+    <div class="panel-detail" id="panelDet">
+      <div class="pdbanner" id="pdBanner"></div>
+      <div class="pdhead">
+        <div class="pdtype" id="pdType"></div>
+        <div class="pdname" id="pdName"></div>
+        <div class="pdtags" id="pdTags"></div>
+      </div>
+      <div class="pdscroll">
+        <div class="psect">Descripción del catálogo</div>
+        <p class="pdesc-text" id="pdDesc"></p>
+
+        <div class="psect">Perfil de sabor</div>
+        <div class="fchips" id="pdFlavors"></div>
+
+        <div class="psect">Preparación · 1 taza 250 ml</div>
+        <div class="brew-g" id="pdBrew"></div>
+
+        <div class="psect">Beneficios para la salud</div>
+        <div class="hrows" id="pdHealth"></div>
+      </div>
+      <div class="pdfoot">
+        <button class="btn btn-g" id="pdClose">← Cerrar</button>
+        <button class="btn btn-p" id="pdAdd">+ Añadir a mi lista</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="lgi"><span class="lgd" style="background:#8b1a1a"></span>Cafeína alta</div>
+  <div class="lgi"><span class="lgd" style="background:#c47c00"></span>Cafeína media</div>
+  <div class="lgi"><span class="lgd" style="background:#2a6a1a"></span>Cafeína baja</div>
+  <div class="lgi"><span class="lgd" style="background:#8aaa9a"></span>Sin cafeína</div>
+  <span style="width:1px;background:var(--p3);margin:0 6px;align-self:stretch"></span>
+  <div class="lgi"><span class="lgr" style="background:#d0edda"></span>Evidencia sólida</div>
+  <div class="lgi"><span class="lgr" style="background:#fef0c7"></span>Evidencia preliminar</div>
+  <div class="lgi"><span class="lgr" style="background:#e8e2d8"></span>Uso tradicional</div>
+</div>
+
+<div class="cart-ov" id="cartOv"></div>
+<div class="cart-dr" id="cartDr">
+  <div class="cdhead">
+    <span class="cdtitle">Mi selección</span>
+    <button class="cdclose" id="cartClose">✕</button>
+  </div>
+  <div class="cditems" id="cartItems"></div>
+  <div class="cdfoot">
+    <div class="cdtotal"><span class="cdtl">Total estimado</span><span class="cdtv" id="cartTotal">S/.0</span></div>
+    <button class="btnfull" onclick="window.print()">Imprimir lista</button>
+  </div>
+</div>
+
+<script>
+const TC = {
+  blanco:      {label:'Té blanco',          stripe:'#7b73d8'},
+  verde:       {label:'Té verde',            stripe:'#1a8c66'},
+  'verde-arom':{label:'Verde aromatizado',   stripe:'#0d6048'},
+  'verde-prem':{label:'Verde premium blend', stripe:'#5dcaa5'},
+  negro:       {label:'Té negro',            stripe:'#6a6866'},
+  'negro-arom':{label:'Negro aromatizado',   stripe:'#4a4845'},
+  oolong:      {label:'Oolong',              stripe:'#ba7517'},
+  descaf:      {label:'Descafeinado',        stripe:'#378add'},
+  rooibos:     {label:'Rooibos',             stripe:'#d85a30'},
+  frutal:      {label:'Infusión frutal',     stripe:'#c0527a'},
+  ayurveda:    {label:'Ayurvédica',          stripe:'#7a9020'},
+  herbal:      {label:'Herbal / Tisana',     stripe:'#3b6d11'},
+};
+const CL={alta:'caf-alta',media:'caf-media',baja:'caf-baja',none:'caf-none'};
+const CT={alta:'Cafeína alta',media:'Cafeína media',baja:'Cafeína baja',none:'Sin cafeína'};
+const EV={solida:{cls:'ev-s',lbl:'Evidencia sólida'},prelim:{cls:'ev-p',lbl:'Preliminar'},trad:{cls:'ev-t',lbl:'Uso tradicional'}};
+
+const TEAS=[
+  {type:'blanco',name:'Special Snow Buds',price:40,origin:'China, Fujian',caffeine:'baja',
+   desc:'Considerado una joya entre las especialidades chinas, este té se cultiva en las montañas a 1000 m de altura. Cosechado a mano y fermentado muy rápidamente para conservar su "espíritu verde". Su sabor es especiado con delicadas notas frutales.',
+   flavors:['Especiado','Frutal delicado','Floral sutil','Suave y limpio'],
+   brew:{temp:'75–80 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Alto en EGCG: el antioxidante del té más estudiado, con evidencia en protección celular y reducción del estrés oxidativo.'},{ev:'solida',txt:'La oxidación mínima preserva mayor concentración de polifenoles que cualquier otro té procesado.'},{ev:'prelim',txt:'Estudios preliminares sugieren efecto neuroprotector y antiinflamatorio.'},{ev:'trad',txt:'Usado en medicina china para claridad mental y depuración suave.'}]},
+  {type:'blanco',name:'Pai Mu Tan',price:35,origin:'China, Fujian',caffeine:'baja',
+   desc:'Es la especialidad más conocida en la categoría de "Té blanco". Esta planta de Té crece en la provincia de Fujian. Después de su cosecha, las hojas son secadas al sol o en cuartos cerrados, sin ninguna ayuda técnica. En taza producen un brillante color ámbar y un elegante sabor especiado.',
+   flavors:['Ámbar brillante','Especiado elegante','Suave','Miel muy leve'],
+   brew:{temp:'75–80 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Muy bajo en cafeína (5–20 mg/taza): ideal para personas sensibles, embarazadas o consumo nocturno.'},{ev:'solida',txt:'Rico en catequinas y flavonoides. El procesado mínimo conserva polifenoles más frágiles que en tés oxidados.'},{ev:'prelim',txt:'Investigación preliminar sobre efecto antibacteriano y apoyo al control glucémico.'}]},
+
+  {type:'verde',name:'Fukuyu',price:35,origin:'Japón, Shizuoka',caffeine:'media',
+   desc:'De la famosa región de Shizuoka. En taza produce una infusión de color verde dorado y definida textura.',
+   flavors:['Verde dorado','Vegetal suave','Textura definida','Umami leve'],
+   brew:{temp:'70–75 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2–3 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Rica fuente de catequinas (EGCG, EGC). Múltiples estudios asocian su consumo regular con menor riesgo cardiovascular.'},{ev:'solida',txt:'L-teanina + cafeína en sinergia: mejora el foco y la atención sin la ansiedad del café. Evidencia clínica robusta.'},{ev:'prelim',txt:'Estudios asocian el sencha japonés con mejor función metabólica y control de peso.'}]},
+  {type:'verde',name:'Genmaicha',price:35,origin:'Japón',caffeine:'baja',
+   desc:'Esta especialidad japonesa es una exótica mezcla de Té Bancha y arroz tostado. Tiene un dulce sabor a nueces tostadas. Se disfruta, generalmente, después de la comida o antes de dormir.',
+   flavors:['Nueces tostadas','Arroz tostado','Dulce suave','Reconfortante'],
+   brew:{temp:'80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Menor cafeína que el sencha puro gracias al arroz tostado: buena opción para la tarde o la noche.'},{ev:'solida',txt:'Mantiene los antioxidantes del té verde Bancha de base.'},{ev:'trad',txt:'Usado en Japón como digestivo post-comida. El arroz tostado tiene uso ancestral en digestión.'}]},
+  {type:'verde',name:'Matcha Genmaicha',price:40,origin:'Japón',caffeine:'media',special:['premium'],
+   desc:'Perfecto balance de hojas de Sencha, delicado Matcha y arroz tostado. Su altísima calidad es un placer para todos los sentidos.',
+   flavors:['Umami profundo','Herbáceo','Nueces tostadas','Verde intenso'],
+   brew:{temp:'75 °C',steep:'1 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'El matcha aporta L-teanina en concentraciones superiores al sencha, con efecto documentado en relajación alerta y foco sostenido.'},{ev:'solida',txt:'Al ingerir la hoja molida completa se absorben más antioxidantes que en cualquier infusión convencional.'}]},
+  {type:'verde',name:'Jasmine OP',price:29,origin:'China, Fujian',caffeine:'media',
+   desc:'Delicada mezcla de Té verde de las montañas de Fujian y pétalos de jazmín. De aroma fresco y sabor dulce.',
+   flavors:['Jazmín fresco','Dulce floral','Verde suave','Muy aromático'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2–3 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Antioxidantes del té verde base. El aroma del jazmín tiene efecto ansiolítico documentado en estudios de aromaterapia.'},{ev:'prelim',txt:'Investigación preliminar sobre el linalool del jazmín y su efecto en el sistema nervioso autónomo.'}]},
+  {type:'verde',name:'Sencha',price:29,origin:'China',caffeine:'media',
+   desc:'Variedad china de uno de los más conocidos tipos de Té verde.',
+   flavors:['Herbáceo clásico','Ligeramente astringente','Fresco','Limpio'],
+   brew:{temp:'75–80 °C',steep:'1–3 min',qty:'1 cdta.',reuse:'2–3 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Más de 5000 estudios clínicos. Asociado con reducción de LDL, mejor función endotelial y efecto neuroprotector.'},{ev:'solida',txt:'EGCG inhibe la peroxidación lipídica in vivo. Evidencia sólida en salud cardiovascular.'},{ev:'prelim',txt:'Metaanálisis 2020 (Br J Nutr) asocia consumo diario con menor incidencia de diabetes tipo 2.'}]},
+  {type:'verde',name:"Special Gunpowder 'Temple of Heaven'",price:29,origin:'China',caffeine:'media',
+   desc:'Uno de los más finos Tés de su tipo. Debe su nombre a la forma en que sus hojas son enrolladas y que los exploradores europeos compararon con la forma de la pólvora. Su sabor es fuerte, pero no amargo.',
+   flavors:['Fuerte','Robusto','Sin amargura','Limpio'],
+   brew:{temp:'80 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Buen nivel de catequinas. Combinado con menta fresca —como en el té marroquí— tiene efecto digestivo documentado.'},{ev:'trad',txt:'Consumido ritualmente en el Magreb por siglos, asociado a hospitalidad y digestión post-cena.'}]},
+  {type:'verde',name:'White Monkey',price:39,origin:'China, Fujian',caffeine:'media',special:['premium'],
+   desc:'Uno de los mejores Tés verdes del mundo. Ofrece una infusión suave, con delicadas notas a miel que lo hacen fascinante.',
+   flavors:['Miel suave','Floral muy delicado','Suave','Elegante'],
+   brew:{temp:'75 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2–3 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Procesado mínimo: alta preservación de polifenoles. Las yemas tiernas (tips) son especialmente ricas en EGCG.'},{ev:'trad',txt:'En la tradición china se considera un té de alta pureza, adecuado para meditación y claridad mental.'}]},
+  {type:'verde',name:'Sencha Gyokuro Asahi',price:65,origin:'Japón',caffeine:'alta',special:['premium','artesanal'],
+   desc:'El más fino de los Tés japoneses. Durante dos semanas antes de la cosecha, los arbustos de Gyokuro son cubiertos con techos de bambú, dando como resultado hojas de color verde oscuro con altas concentraciones de antioxidantes, vitaminas y aminoácidos. En taza produce una infusión de color verde esmeralda, de sabor fuerte, con notas de algas y un toque de dulzura.',
+   flavors:['Verde esmeralda','Algas marinas (umami)','Dulzura intensa','Cuerpo potente'],
+   brew:{temp:'55–65 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'3–4 veces',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'La cobertura con bambú aumenta la L-teanina hasta 4× respecto al sencha normal. Efecto en foco y calma alerta con evidencia clínica robusta.'},{ev:'solida',txt:'Altísima concentración de antioxidantes. Color verde oscuro indica clorofila y catequinas en niveles excepcionales.'},{ev:'prelim',txt:'L-teanina en dosis altas (≥200 mg) asociada con reducción de cortisol en estudios controlados.'}]},
+  {type:'verde',name:'Chun Mee',price:29,origin:'China',caffeine:'media',
+   desc:'Famoso y tradicional Té del sudeste chino. Debe su nombre a la peculiar forma de enrollado de sus hebras ("ceja preciosa"). Es un referente del sabor típicamente asociado al Té verde.',
+   flavors:['Referente verde clásico','Ligeramente ácido','Seco','Limpio'],
+   brew:{temp:'80 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Rico en catequinas y vitamina C residual. La acidez leve es indicador de frescura y polifenoles activos.'},{ev:'trad',txt:'Uso histórico en medicina china para digestión y como astringente natural.'}]},
+  {type:'verde',name:'Special Jasmine Dragon Phoenix Pearl',price:65,origin:'China',caffeine:'media',special:['premium','artesanal'],
+   desc:'Uno de los grandes tesoros del mundo del Té. Las más tiernas y finas hojas de Té aromatizadas varias veces con esencias naturales de flores de jazmín y enrolladas en forma de perlas.',
+   flavors:['Jazmín muy intenso','Persistente en boca','Verde suave','Muy elegante'],
+   brew:{temp:'75–80 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'3–4 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Aromatización con flores de jazmín reales (no esencias artificiales): preserva terpenos naturales con efecto ansiolítico documentado.'},{ev:'solida',txt:'Alto en antioxidantes. Las yemas enrolladas concentran los polifenoles de las hojas más jóvenes.'}]},
+  {type:'verde',name:'China Lung Ching',price:39,origin:'China, Zhejiang',caffeine:'media',special:['premium'],
+   desc:'Suave, ligeramente dulce y frutal. Este famoso Té de la provincia de Zhejiang nos prueba, con su altísima calidad, por qué es uno de los llamados "Tés del emperador".',
+   flavors:['Suave','Dulce','Ligeramente frutal','Muy elegante'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2–3 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Uno de los tés verdes más investigados en China. Estudios (J Agric Food Chem) asocian su consumo con protección endotelial y antioxidación plasmática.'},{ev:'prelim',txt:'Investigación en Zhejiang University asocia el Longjing con menor incidencia de gastritis crónica.'}]},
+
+  {type:'verde-arom',name:'China Orchid',price:34,origin:'China',caffeine:'media',
+   desc:'Combinación de finos Tés verdes chinos con extractos de flores de orquídea. Dulce y aromático, un verdadero deleite para los amantes del Té verde.',
+   flavors:['Dulce floral','Orquídea','Suave','Verde de fondo'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Base de té verde con sus antioxidantes habituales (catequinas, EGCG).'},{ev:'trad',txt:'La orquídea en la cultura china simboliza pureza. Su uso aromático es principalmente hedónico y emocional.'}]},
+  {type:'verde-arom',name:'Sencha Japanese Cherry',price:29,origin:'Japón',caffeine:'media',
+   desc:'Sin duda un gran clásico entre los Tés verdes aromatizados. Este delicado blend de sencha y las más finas cerezas japonesas nos transporta, inevitablemente, al exquisito mundo del lejano oriente.',
+   flavors:['Cereza japonesa suave','Verde de fondo','Frutal delicado','Floral'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Catequinas del sencha. Las cerezas aportan antocianinas con evidencia antioxidante sólida.'},{ev:'trad',txt:'La cereza en Japón (Hanami) se asocia con bienestar emocional y renovación.'}]},
+  {type:'verde-arom',name:'Sencha Peach',price:29,origin:'China',caffeine:'media',
+   desc:'Té verde con el sabor inconfundible de duraznos dulces, madurados al sol.',
+   flavors:['Durazno jugoso','Verde suave','Muy refrescante','Dulce natural'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Antioxidantes del té verde base. Los duraznos secos aportan carotenoides y polifenoles adicionales.'}]},
+  {type:'verde-arom',name:'Sencha Lemon',price:29,origin:'China',caffeine:'media',
+   desc:'Té verde, limón y hierba luisa, un perfecto complemento de sabores. Consumido frío o caliente, es ya considerado un clásico.',
+   flavors:['Cítrico brillante','Ligeramente ácido','Hierba luisa','Muy fresco'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'La vitamina C del limón potencia la absorción del EGCG del té verde (la acidez mejora la estabilidad del antioxidante).'},{ev:'prelim',txt:'La hierba luisa (Aloysia citrodora) tiene estudios preliminares sobre efecto ansiolítico y digestivo.'},{ev:'trad',txt:'El cedrón es una de las plantas medicinales más usadas en el Perú para digestión y tensión nerviosa.'}]},
+  {type:'verde-arom',name:'Sencha Tropical',price:29,origin:'China',caffeine:'media',
+   desc:'Té verde y piña. Su aroma nos transporta a lugares de climas cálidos. Excelente para tomarse helado.',
+   flavors:['Piña tropical','Verde suave','Refrescante','Aroma veraniego'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Antioxidantes del té verde base. Los polifenoles del fruto deshidratado se preservan.'},{ev:'trad',txt:'La piña es usada en medicina tradicional latinoamericana como antiinflamatorio y digestivo.'}]},
+  {type:'verde-arom',name:'Sencha Strawberry of Smile',price:29,origin:'China',caffeine:'media',
+   desc:'Esta exquisita y elegante mezcla de Té verde, fresas, lychee, rosas y jazmín, ofrece a los conocedores un perfecto balance de sabores.',
+   flavors:['Fresa','Lychee','Floral (rosa y jazmín)','Complejo'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Antocianinas de la fresa: evidencia sólida en salud cardiovascular y efecto antioxidante.'},{ev:'solida',txt:'Té verde base mantiene catequinas completas.'}]},
+  {type:'verde-arom',name:'Sencha Spring Tea',price:29,origin:'China',caffeine:'media',
+   desc:'Refrescante blend de Té verde, frambuesas y capullos de rosas, para disfrutar los primeros rayos de sol del año. La alegría de la primavera en una taza.',
+   flavors:['Frambuesa fresca','Floral de rosa','Verde suave','Alegre y vibrante'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Las frambuesas aportan ácido elágico y antocianinas, con evidencia en protección celular.'},{ev:'trad',txt:'Pétalos de rosa usados en herboristería para bienestar emocional y vitamina C.'}]},
+  {type:'verde-arom',name:'Sencha Mango',price:29,origin:'China',caffeine:'media',
+   desc:'Té verde y mango. Una exótica experiencia de aroma y sabor.',
+   flavors:['Mango tropical intenso','Verde suave','Exótico','Muy aromático'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'El mango deshidratado aporta beta-caroteno y mangiferina, un polifenol con propiedades antioxidantes investigadas.'},{ev:'trad',txt:'En la tradición ayurvédica el mango se usa para vitalidad. Muy popular en Perú.'}]},
+  {type:'verde-arom',name:'Sencha Ginger',price:29,origin:'China / Sri Lanka',caffeine:'media',
+   desc:'Novedosa combinación de Té verde de China y de Sri Lanka, jengibre y granos de pimienta negra. Un Té para todos los días.',
+   flavors:['Jengibre picante','Pimienta negra','Verde de fondo','Cálido'],
+   brew:{temp:'80 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'El jengibre (gingeroles, shogaoles) tiene evidencia sólida en reducción de náuseas, efecto antiinflamatorio y apoyo digestivo.'},{ev:'solida',txt:'La piperina de la pimienta negra aumenta la biodisponibilidad de otros compuestos bioactivos (sinergia documentada).'}]},
+  {type:'verde-arom',name:'Sencha Enchanted Forest',price:29,origin:'China / Argentina',caffeine:'alta',
+   desc:'Sorprendente mezcla de Té sencha y hierba mate. De tentador aroma a almendras, esta excepcional creación es la prueba de que siempre hay algo nuevo para ofrecer.',
+   flavors:['Almendras','Verde herbal','Mate terroso','Cuerpo notable'],
+   brew:{temp:'75–80 °C',steep:'2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'La yerba mate aporta cafeína, teobromina y ácido clorogénico: estimulación más suave y prolongada que el café.'},{ev:'prelim',txt:'El mate tiene estudios en mejora del rendimiento físico e inhibición de la lipasa pancreática.'}]},
+  {type:'verde-arom',name:'Sencha Orange/Maracuja',price:29,origin:'China',caffeine:'media',
+   desc:'Esta mezcla te dará alegría. Un suave Té verde que realza el sabor de verano de la naranja y el maracuyá.',
+   flavors:['Naranja','Maracuyá tropical','Fresco','Muy alegre'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'La naranja aporta vitamina C y flavonoides (hesperidina) con actividad antioxidante documentada.'},{ev:'trad',txt:'El maracuyá es ampliamente usado en Sudamérica como tranquilizante natural. Muy popular en Perú.'}]},
+
+  {type:'verde-prem',name:"Angel's Kiss",price:29,origin:'China',caffeine:'baja',
+   desc:'Maracuyá, piña, fresa y delicados pétalos de rosas en perfecta armonía, sobre base de Pai Mu Tan y Lung Ching.',
+   flavors:['Frutal complejo','Floral suave','Maracuyá','Rosa'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Base de tés blancos y verdes premium: alta concentración de polifenoles de origen.'},{ev:'trad',txt:'Blend pensado para bienestar sensorial. La combinación frutas + flores tiene efecto hedónico documentado.'}]},
+  {type:'verde-prem',name:'Pomegranate / Dragonfruit',price:29,origin:'China',caffeine:'baja',
+   desc:'La fruta de la inmortalidad y la seducción en un exótico blend. Una experiencia paradisíaca sobre base de tés verdes chinos premium.',
+   flavors:['Granada intensa','Pitahaya suave','Exótico','Complejo'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'La granada (punicalagins, ácido elágico) tiene una de las capacidades antioxidantes más altas documentadas en frutas.'},{ev:'prelim',txt:'Estudios preliminares en función cardiovascular, próstata y memoria. Muy prometedor.'}]},
+  {type:'verde-prem',name:"Crème d'orange",price:29,origin:'China',caffeine:'baja',
+   desc:'Inolvidable sabor a naranjas y vainilla para disfrutar desde el amanecer hasta la puesta del sol. Sobre base de Pai Mu Tan y Lung Ching.',
+   flavors:['Naranja cremosa','Vainilla suave','Envolvente','Muy redondo'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Base de té blanco y verde: antioxidantes preservados. Bajo en cafeína: apto hasta tarde.'},{ev:'trad',txt:'La vainilla en aromaterapia se asocia a efecto calmante y de confort emocional.'}]},
+  {type:'verde-prem',name:'Sunny Passion',price:29,origin:'China',caffeine:'baja',
+   desc:'Cuidada selección de Té verde y Té blanco con un toque de peras y frutas tropicales.',
+   flavors:['Pera madura','Tropical','Verde-blanco combinado','Elegante'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Doble fuente de antioxidantes: té verde (catequinas) + té blanco (flavonoides menos oxidados).'}]},
+  {type:'verde-prem',name:'Macabeo',price:29,origin:'China',caffeine:'baja',
+   desc:'Con delicados matices cítricos, tiene flores de malva, capullos de rosas y frutas exóticas.',
+   flavors:['Cítrico delicado','Flores de malva','Rosa','Suave y sofisticado'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Base premium de tés chinos: antioxidantes bien preservados.'},{ev:'trad',txt:'La malva tiene uso documentado en irritación de mucosas respiratorias y digestivas.'}]},
+  {type:'verde-prem',name:'Spring Lime Deluxe',price:29,origin:'China',caffeine:'baja',
+   desc:'Un blend muy elegante. Nos regala sabores finos y delicados con marcadas notas a lima.',
+   flavors:['Lima refrescante','Cítrico fino','Verde elegante','Limpio'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'La lima aporta flavonoides cítricos (hesperidina, naringenina) con actividad antioxidante documentada.'},{ev:'trad',txt:'La lima es cítrico de amplio uso en la cocina y medicina natural peruana.'}]},
+
+  {type:'negro',name:'English Breakfast',price:29,origin:'Assam / Indonesia',caffeine:'alta',
+   desc:'Sabrosa mezcla de las más finas hojas enteras de Té de Assam y de Indonesia. Un clásico compañero de nuestras mañanas.',
+   flavors:['Malta robusta','Intenso','Cuerpo pleno','Clásico'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Rico en teaflavinas y tearrubiginas. Estudios asocian consumo habitual con mejor salud cardiovascular.'},{ev:'solida',txt:'Alta cafeína (~50–70 mg/taza) + L-teanina: energía enfocada. Excelente sustituto del café.'}]},
+  {type:'negro',name:'Irish Breakfast',price:29,origin:'Assam / Sri Lanka',caffeine:'alta',
+   desc:'Perfecto blend de los más fuertes Tés negros, con el típico carácter del gusto irlandés por los sabores intensos.',
+   flavors:['Muy intenso','Robusto','Cuerpo pleno','Ideal con leche'],
+   brew:{temp:'100 °C',steep:'3–5 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'El más alto en cafeína del catálogo (~70–90 mg/taza). Excelente estimulante matutino.'},{ev:'trad',txt:'Tradición irlandesa de té fuerte con leche como bebida energizante central del día.'}]},
+  {type:'negro',name:"Darjeeling TGFOP1 Margaret's Hope S.F.",price:29,origin:'India, Darjeeling',caffeine:'media',
+   desc:"Famosa cosecha de verano, con destacadas cualidades aromáticas. Su sabor tiene notas de nuez moscada.",
+   flavors:['Nuez moscada','Aromático complejo','Elegante','Floral discreto'],
+   brew:{temp:'90–95 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Oxidación moderada: conserva más catequinas que un Assam completamente oxidado.'},{ev:'trad',txt:"Considerado el 'Champagne de los tés'. Consumo moderado encaja en una dieta variada."}]},
+  {type:'negro',name:'Darjeeling TGFOP1 Castleton',price:35,origin:'India, Darjeeling',caffeine:'media',special:['premium'],
+   desc:'Un clásico Té para los conocedores y amantes de una excelente cosecha de verano o "second flush". Aromático, elegante y suave, con discretas notas florales.',
+   flavors:['Floral elegante','Muscatel','Segunda cosecha compleja','Suave'],
+   brew:{temp:'90–95 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:"El 'second flush' desarrolla el aroma muscatel por efecto de la cigarra Jacobiasca formosana: proceso natural único."},{ev:'prelim',txt:'Estudios identifican linalool y geraniol en el perfil aromático, terpenos con potencial ansiolítico investigado.'}]},
+  {type:'negro',name:'Darjeeling FTGFOP1 Makaibari',price:35,origin:'India, Darjeeling',caffeine:'media',special:['premium','artesanal'],
+   desc:'Proveniente de una de las más antiguas plantaciones de la India y cultivado con modernas prácticas de biodinámica. Es uno de los más finos Tés de la cosecha de verano (second flush).',
+   flavors:['Muy fino','Floral delicado','Second flush premium','Biodinámica'],
+   brew:{temp:'90–95 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Certificación biodinámica: suelos vivos, sin agroquímicos. Mayor diversidad de compuestos secundarios en la hoja.'},{ev:'trad',txt:'Makaibari es pionera en biodinámica del té. Modelo de sostenibilidad reconocido internacionalmente.'}]},
+  {type:'negro',name:'Assam FTGFOP1 Mangalam (SPL.)',price:29,origin:'India, Assam',caffeine:'alta',
+   desc:'Esta cuidadosa combinación de hojas enteras y capullos proviene de una de las plantaciones más famosas de la región de Assam, al noreste de la India. Produce una taza de notable calidad, de sabor intenso, con notas dulces de malta. Imprescindible elección para todo conocedor.',
+   flavors:['Intenso','Malta dulce','Redondo','Imprescindible'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'La dulzura a malta indica alto contenido de theabrominas y tearrubiginas: antioxidantes específicos del té negro.'},{ev:'solida',txt:'Buena fuente de manganeso y flúor, minerales con roles en huesos y esmalte dental.'}]},
+  {type:'negro',name:'Sikkim TGFOP1 Temi First Flush',price:35,origin:'India, Sikkim',caffeine:'media',special:['premium'],
+   desc:'De absoluta y altísima calidad. Hebras finamente enrolladas, de la primera cosecha del año ("first flush"), con significativas características de presencia y sabor. Muy aromático, fresco y floral. Un lujo de Té.',
+   flavors:['Muy aromático','Fresco','Floral','Lujo en taza'],
+   brew:{temp:'85–90 °C',steep:'2–3 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'First flush: menor oxidación, mayor presencia de catequinas y compuestos más delicados.'},{ev:'trad',txt:'Sikkim Temi es el único jardín de té del estado de Sikkim. Clima único del Himalaya.'}]},
+  {type:'negro',name:'Ceylon OP Kenilworth',price:29,origin:'Sri Lanka',caffeine:'alta',
+   desc:'Proviene de una de las más antiguas plantaciones de Té de Sri Lanka. Su sabor tiene notas de tierra y especias. Ideal tanto para la mañana como para la tarde.',
+   flavors:['Tierra','Especias','Equilibrado','Versátil'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Estudios en Sri Lanka asocian el consumo regular de Ceylon con reducción del estrés oxidativo y mejor perfil lipídico.'},{ev:'trad',txt:'El té de Ceilán es la bebida nacional de Sri Lanka, con siglos de uso diario.'}]},
+  {type:'negro',name:'Ceylon FOP Special Ratnapura',price:35,origin:'Sri Lanka',caffeine:'alta',special:['premium'],
+   desc:'De altísima gama, increíblemente aromático, con sobresalientes notas especiadas y de malta. Un Té que ningún conocedor puede dejar de probar.',
+   flavors:['Especiado pronunciado','Malta intensa','Aromático superior','Floral'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Grado FOP (Flowery Orange Pekoe): hojas jóvenes y yemas con mayor concentración de polifenoles.'},{ev:'solida',txt:'Teaflavinas con evidencia en reducción de LDL colesterol.'}]},
+  {type:'negro',name:"Russian Blend 'Samovar Tea'",price:29,origin:'Blend',caffeine:'alta',
+   desc:'Blend muy aromático y suave a la vez, con sutiles notas ahumadas.',
+   flavors:['Aromático','Ahumado sutil','Suave','Equilibrado'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Blend de tés negros: antioxidantes habituales (teaflavinas, tearrubiginas).'},{ev:'trad',txt:'El ritual del samovar ruso tiene raíces en el siglo XVIII.'}]},
+  {type:'negro',name:'Lapsang Souchong',price:29,origin:'China, Fujian',caffeine:'alta',
+   desc:'Cultivado en las colinas del norte de Fujian, en China. Durante su proceso es cuidadosamente secado sobre el fuego de maderas de pino, que le transfieren su característico sabor ahumado. Su aroma es único.',
+   flavors:['Ahumado muy intenso','Pino','Único','Divisivo y memorable'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'Perfil aromático único por compuestos del humo de pino (guaiacol, siringol). Diferente al perfil antioxidante del té sin ahumar.'},{ev:'trad',txt:'Considerado el primer té negro de la historia. Origen en la región de Wuyi, China, siglo XVII.'}]},
+  {type:'negro',name:'Yunnan Pu Erh',price:29,origin:'China, Yunnan',caffeine:'alta',
+   desc:'Esta variedad se caracteriza por su proceso de fermentación y su peculiar añejamiento. De sabor fuerte, especiado, con notas de tierra y madera.',
+   flavors:['Tierra','Madera','Especiado','Profundo y terroso'],
+   brew:{temp:'95–100 °C',steep:'3–5 min',qty:'1 cdta.',reuse:'4–6 veces',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'La fermentación genera statinas naturales (lovastatina). Estudios clínicos (China, Francia) muestran reducción de triglicéridos y LDL.'},{ev:'prelim',txt:'Investigación preliminar sobre efecto probiótico de la microbiota del Pu-erh y salud intestinal.'},{ev:'trad',txt:'Usado por siglos en la medicina china para favorecer la digestión de alimentos grasos.'}]},
+  {type:'negro',name:'China OP Keemun',price:29,origin:'China, Anhui',caffeine:'alta',
+   desc:'Uno de los más importantes Tés chinos, provenientes de la región de Anhui. Finamente aromático, especiado y dulce. Su sabor es muy delicado y suave.',
+   flavors:['Aromático complejo','Orquídea','Vino suave','Muy delicado'],
+   brew:{temp:'95 °C',steep:'3 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Base histórica del Earl Grey y del English Breakfast. Antioxidantes típicos del negro chino.'},{ev:'prelim',txt:'Estudios en Anhui investigan el Keemun por su perfil aromático único, posiblemente relacionado con calidad de sueño.'}]},
+  {type:'negro',name:'China Special Golden — Orgánico',price:39,origin:'China, Yunnan',caffeine:'alta',special:['orgánico','premium'],
+   desc:'Excepcional Té del suroeste chino. Cultivado en regiones altas, entre 1800 y 2000 m.s.n.m, es recolectado entre los meses de marzo y abril y producido con métodos muy cuidados y especiales. La profusión de "Golden tips" entre sus hebras, ofrece una taza fuerte, de sabor especiado y a malta, con el típico carácter terroso de Yunnan.',
+   flavors:['Fuerte','Especiado','Malta intensa','Terroso Yunnan'],
+   brew:{temp:'95–100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:"Orgánico certificado. Los 'Golden Tips' concentran más EGCG y arginina que las hojas maduras."},{ev:'solida',txt:'Cultivo en altura (>1800 msnm): las plantas producen más polifenoles como respuesta al estrés UV.'}]},
+
+  {type:'negro-arom',name:'Earl Grey',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Té negro saborizado con aceites de bergamota. El más representativo de los finos Tés ingleses.',
+   flavors:['Bergamota cítrica perfumada','Negro robusto','Clásico','Muy aromático'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'La bergamota (Citrus bergamia) contiene brutieridina. Estudios italianos documentan reducción de LDL con extracto de bergamota.'},{ev:'prelim',txt:'El aceite de bergamota en aromaterapia muestra estudios preliminares sobre reducción de ansiedad situacional.'}]},
+  {type:'negro-arom',name:'Irish Morning',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Té negro de intenso sabor, con notas de ron. Ideal para quienes disfrutan de una taza fuerte.',
+   flavors:['Intenso','Ron sutil','Robusto','Personalidad fuerte'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'Antioxidantes del té negro base. El aroma de ron es de vainilla tostada (compuestos aldehídicos naturales), sin alcohol.'}]},
+  {type:'negro-arom',name:'Spicy Chai',price:29,origin:'India',caffeine:'alta',
+   desc:'Té negro especiado al tradicional estilo de la India. De fuerte sabor. Puede tomarse con leche y azúcar al gusto. Resaltan el anís, la canela y el jengibre.',
+   flavors:['Anís','Canela','Jengibre','Potente y cálido'],
+   brew:{temp:'100 °C',steep:'4–5 min',qty:'1 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'Jengibre: antiinflamatorio y antiemético con numerosos estudios clínicos. Canela: evidencia en control de glucemia post-comida.'},{ev:'solida',txt:'El cardamomo tiene estudios en hipertensión leve y salud respiratoria.'},{ev:'trad',txt:'El Masala Chai es la bebida medicinal por excelencia de Ayurveda: 3000 años de uso documentado en India.'}]},
+  {type:'negro-arom',name:'China Rose Tea',price:29,origin:'China',caffeine:'alta',
+   desc:'Uno de los grandes clásicos en el mundo del Té aromatizado. Procesado a la manera tradicional, intercalando capas de hebras de Té y pétalos de rosa. Típicamente dulce y floral.',
+   flavors:['Rosa real','Dulce floral','Negro suave','Muy elegante'],
+   brew:{temp:'95 °C',steep:'3 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Pétalos de rosa reales (no esencia): aportan quercetina y ácido gálico.'},{ev:'trad',txt:'La rosa en la medicina china se usa desde hace siglos para el hígado y el qi.'}]},
+  {type:'negro-arom',name:'Carol Singers (Cinnamon/Orange)',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Espectacular combinación de Té negro con chips de chocolate, naranja, canela y anís estrella.',
+   flavors:['Chocolate','Naranja','Canela','Anís estrella festivo'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Chips de chocolate oscuro aportan flavonoles de cacao.'},{ev:'trad',txt:'Canela y anís: uso medicinal tradicional documentado en Europa.'}]},
+  {type:'negro-arom',name:'Vanilla Supremo',price:29,origin:'Assam / Sri Lanka',caffeine:'alta',
+   desc:'Aromática mezcla de Tés negros de Assam y Sri Lanka con vainilla bourbon.',
+   flavors:['Vainilla cremosa','Negro robusto','Suave','Envolvente'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'La vainillina natural tiene actividad antioxidante documentada in vitro.'},{ev:'trad',txt:'La vainilla bourbon de Madagascar: la más aromática del mundo. En aromaterapia: calma y bienestar.'}]},
+  {type:'negro-arom',name:'Pearl of the Night',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Mezcla de Té negro y Té verde, cáscaras de naranjas, pétalos de rosas y capullos de distintas flores, con notas de frutas exóticas, bayas y almendras.',
+   flavors:['Frutas exóticas','Bayas','Almendras','Floral nocturno complejo'],
+   brew:{temp:'90–95 °C',steep:'3 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Doble fuente de antioxidantes: catequinas del verde + teaflavinas del negro.'}]},
+  {type:'negro-arom',name:'Caribbean Kiss',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Exótica combinación de Té negro con Té verde, pimienta rosada y toronja.',
+   flavors:['Toronja cítrica','Pimienta rosada floral','Verde-negro','Refrescante'],
+   brew:{temp:'90–95 °C',steep:'3 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'prelim',txt:'La pimienta rosada (Schinus terebinthifolia) contiene terpenos con investigación preliminar en actividad antimicrobiana.'},{ev:'solida',txt:'La toronja aporta naringenina, flavonoide con evidencia antioxidante sólida.'}]},
+  {type:'negro-arom',name:'Chocolat Cream Truffles',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Suave Té negro con chips de chocolate y un toque de crema.',
+   flavors:['Chocolate','Crema','Negro suave','Postrero'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'trad',txt:'Perfil de comfort food en formato infusión. Sin calorías apreciables pese al perfil de sabor.'}]},
+  {type:'negro-arom',name:'Heavenly Tea',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Té negro ligeramente ahumado, duraznos y albaricoques, con matices de frutillas rojas y un toque de vainilla.',
+   flavors:['Durazno','Albaricoque','Ahumado sutil','Frutillas y vainilla'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Los frutos de hueso deshidratados aportan carotenoides y ácidos fenólicos.'}]},
+  {type:'negro-arom',name:'Oriental Spice Blend',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Té negro, ligeramente ahumado, con finas especias de la India y un toque de naranja y vainilla.',
+   flavors:['Especiado','Ahumado leve','Naranja','Vainilla'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'trad',txt:'Especias de India con larga historia en Ayurveda. El ahumado añade carácter único.'}]},
+  {type:'negro-arom',name:'Strawberry/Pepper',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Té negro, fresas y pimienta rosada.',
+   flavors:['Fresa dulce','Pimienta rosada floral','Sorprendente'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Las fresas aportan vitamina C y antocianinas. La pimienta rosada añade terpenos aromáticos únicos.'}]},
+  {type:'negro-arom',name:"The Emperor's 7 Treasures",price:29,origin:'Blend',caffeine:'alta',
+   desc:'Selección de los más finos Tés negros y verdes, delicadamente matizada con dulces sabores a frutas.',
+   flavors:['Frutal complejo','Negro y verde en armonía','Elegante','Dulce sutil'],
+   brew:{temp:'90 °C',steep:'3 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Negro + verde: sinergia de antioxidantes (catequinas + teaflavinas). Diversidad de polifenoles mayor que cada uno solo.'}]},
+  {type:'negro-arom',name:'Magic Moon',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Té negro y fresas dulces. Sencillamente maravilloso.',
+   flavors:['Fresa jugosa','Negro suave','Dulce','Redondo'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Antocianinas de la fresa + antioxidantes del té negro.'}]},
+  {type:'negro-arom',name:'Bon Tea',price:29,origin:'Blend',caffeine:'alta',
+   desc:'Coco y chocolate hacen de este Té negro una riquísima celebración de la buena vida.',
+   flavors:['Coco tropical','Chocolate','Negro de fondo','Festivo'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'El coco deshidratado aporta triglicéridos de cadena media (MCT) en pequeña cantidad.'}]},
+
+  {type:'oolong',name:'Oolong Shalimar',price:29,origin:'Blend',caffeine:'media',
+   desc:'Suave Oolong, de hojas largas, perfectamente amalgamado con frutas y pétalos de rosa. Su fragancia evoca las bellas noches de oriente.',
+   flavors:['Floral suave','Frutas frescas','Rosa','Noches de oriente'],
+   brew:{temp:'85–90 °C',steep:'2–3 min',qty:'1–1.5 cdta.',reuse:'3–4 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'El Oolong semi-oxidado combina catequinas del verde con teaflavinas del negro: perfil único de antioxidantes.'},{ev:'prelim',txt:'Estudios taiwaneses (2003, EJCN) asocian el consumo de oolong con reducción de grasa corporal en mujeres con sobrepeso.'}]},
+  {type:'oolong',name:'Oolong Darjeeling Wonder Tea — Gopaldhara',price:45,origin:'India, Darjeeling',caffeine:'media',special:['premium'],
+   desc:'Proveniente de una de las plantaciones más altas del mundo; este inusual Té tiene el típico carácter del primer período de cosecha del año. Su sabor es suave y, al mismo tiempo, vivaz y muy aromático, con notas finales de nuez. Un Té de gran calidad.',
+   flavors:['Muy aromático','Vivaz','Suave y complejo','Final de nuez'],
+   brew:{temp:'80–85 °C',steep:'2–3 min',qty:'1–1.5 cdta.',reuse:'3–4 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Cultivado a 2200 msnm: el estrés ambiental aumenta la producción de polifenoles.'},{ev:'trad',txt:'Oolong de Darjeeling: combina la complejidad del terroir himalayo con el procesado semi-oxidado.'}]},
+  {type:'oolong',name:'Formosa Fancy Oolong',price:45,origin:'Taiwán',caffeine:'media',special:['premium'],
+   desc:'Especialidad proveniente de las montañas de Taiwán. La importante presencia de Silvery-white tips, un cuidado proceso y el perfecto nivel de oxidación, lo convierten en un elegante y armonioso Té azul, con delicadas notas florales.',
+   flavors:['Flores delicadas','Azul elegante','Armónico','Muy sofisticado'],
+   brew:{temp:'80–85 °C',steep:'2–3 min',qty:'1–1.5 cdta.',reuse:'3–5 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'El Formosa Oolong de Taiwán es el más investigado de su categoría. Estudios en glucosa y lípidos (National Taiwan Univ.).'},{ev:'prelim',txt:'El EGCG se mantiene en concentraciones intermedias: mayor que el negro, menor que el verde.'}]},
+  {type:'oolong',name:'Lemon & Basil — Oolong',price:39,origin:'Blend',caffeine:'media',
+   desc:'El perfecto balance entre el sabor dulce del Oolong y la elegante acidez de un sorbete de limón, con delicado toque de albahaca, hacen de este blend una verdadera especialidad.',
+   flavors:['Limón como sorbete','Albahaca fresca','Dulce del oolong','Muy sofisticado'],
+   brew:{temp:'80–85 °C',steep:'2 min',qty:'1–1.5 cdta.',reuse:'2–3 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'El eugenol de la albahaca tiene actividad antiinflamatoria documentada in vitro.'},{ev:'prelim',txt:'La albahaca (Ocimum basilicum) tiene investigación preliminar en propiedades adaptogénicas.'}]},
+  {type:'oolong',name:'Milky — Oolong',price:39,origin:'China, Fujian',caffeine:'media',special:['artesanal'],
+   desc:'Uno de los más raros Tés chinos, originario de la provincia de Fujian. Durante su proceso, sus hebras son expuestas a vapor de leche, adquiriendo sus distintivos aroma y sabor a crema.',
+   flavors:['Crema láctea','Oolong suave','Muy delicado','Único en el mundo'],
+   brew:{temp:'80 °C',steep:'1–2 min',qty:'1–1.5 cdta.',reuse:'3–4 veces',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'El vapor de leche confiere aromas característicos sin añadir lactosa al producto final.'},{ev:'trad',txt:'El Milk Oolong (Jin Xuan) tiene una DOP específica en Taiwán. El proceso con leche es artesanal y muy delicado.'}]},
+
+  {type:'descaf',name:'Assam Descafeinado TGFOP1',price:35,origin:'India, Assam',caffeine:'none',
+   desc:'Este muy apreciado Assam ha sido cuidadosamente descafeinado para conservar su intenso aroma a malta con un toque de chocolate. En taza su color es marrón oscuro.',
+   flavors:['Malta intensa','Chocolate','Marrón oscuro en taza','Sin cafeína'],
+   brew:{temp:'100 °C',steep:'3–4 min',qty:'1 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'El descafeinado con CO₂ supercrítico preserva mejor los antioxidantes que el proceso con solventes.'},{ev:'solida',txt:'Permite disfrutar Assam premium sin impacto de cafeína: ideal en tarde o para personas con hipertensión.'}]},
+  {type:'descaf',name:'Sencha Earl Grey Descafeinado',price:35,origin:'China / Blend',caffeine:'none',
+   desc:'Té verde, bergamota y un toque de lima. Una increíble sensación de sabor, sin cafeína.',
+   flavors:['Bergamota','Lima fresca','Verde suave','Sin cafeína'],
+   brew:{temp:'75–80 °C',steep:'1–2 min',qty:'1 cdta.',reuse:'1–2 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'Antioxidantes del té verde preservados tras el descafeinado. La bergamota aporta sus propios flavonoides.'},{ev:'solida',txt:'Ideal para la tarde-noche: perfil del Earl Grey sin el efecto estimulante.'}]},
+
+  {type:'rooibos',name:'Rooibos Almond Milk',price:29,origin:'Sudáfrica',caffeine:'none',
+   desc:'Un sabor muy popular. Rooibos, cream caramel, coco rallado, almendras, jengibre y yogurt.',
+   flavors:['Almendras','Caramelo cremoso','Coco','Muy popular'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1–1.5 cdta.',reuse:'1–2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'El rooibos contiene aspalathina (única en esta planta): evidencia en protección pancreática y apoyo al control glucémico.'},{ev:'solida',txt:'Sin taninos: no interfiere con la absorción de hierro. Apto para personas con anemia.'},{ev:'solida',txt:'Sin cafeína ni oxalatos: recomendado para personas con cálculos renales, embarazadas y bebés.'}]},
+  {type:'rooibos',name:'Rooibos Athena',price:29,origin:'Sudáfrica',caffeine:'none',
+   desc:'Rooibos, durazno, albaricoque y flores de aciano.',
+   flavors:['Durazno','Albaricoque','Flores de aciano','Frutal delicado'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1–1.5 cdta.',reuse:'1–2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Aspalathina del rooibos + carotenoides del durazno y albaricoque (pro-vitamina A).'},{ev:'solida',txt:'Libre de oxalatos: ideal para personas con propensión a cálculos renales.'}]},
+  {type:'rooibos',name:'Rooibos Chocolate/Orange',price:29,origin:'Sudáfrica',caffeine:'none',
+   desc:'Suave chocolate derretido, armoniosamente combinado con el aroma y sabor de naranjas recién exprimidas.',
+   flavors:['Chocolate suave','Naranja fresca','Reconfortante','Cálido'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1–1.5 cdta.',reuse:'1–2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'El rooibos es naturalmente dulce sin azúcar añadida: permite usar menos edulcorante.'},{ev:'trad',txt:'Usado en Sudáfrica como bebida reconfortante para niños y adultos mayores.'}]},
+  {type:'rooibos',name:'Rooibos Redbush-Fire',price:29,origin:'Sudáfrica',caffeine:'none',
+   desc:'Frutado y aromático, este Rooibos nos regala el sabor de las naranjas dulces.',
+   flavors:['Naranja dulce','Frutado','Muy aromático','Color rubí'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1–1.5 cdta.',reuse:'1–2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'El color rubí intenso indica luteolina y quercetina: flavonoides con actividad antiinflamatoria documentada.'}]},
+  {type:'rooibos',name:'Rooibos Orange/Grapefruit/Mint',price:29,origin:'Sudáfrica',caffeine:'none',
+   desc:'Rooibos, cítricos y menta. Deliciosa e impresionante diversidad de sabores perfectamente balanceados.',
+   flavors:['Cítrico','Menta refrescante','Toronja','Balance impresionante'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1–1.5 cdta.',reuse:'1–2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Menta: mentol con efecto digestivo y refrescante muy documentado. Rooibos: aspalathina.'},{ev:'solida',txt:'La toronja aporta naringenina. Nota: puede interactuar con ciertos medicamentos.'}]},
+  {type:'rooibos',name:'Rooibos Orgánico',price:29,origin:'Sudáfrica',caffeine:'none',special:['orgánico'],
+   desc:'Puro, de característico color rojo y sabor suave y dulce.',
+   flavors:['Suave','Dulce natural','Color rojo brillante','Puro'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1–1.5 cdta.',reuse:'1–2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Orgánico certificado: libre de agroquímicos. Forma más pura de apreciar la aspalathina.'},{ev:'solida',txt:'Estudios en reducción de estrés oxidativo equivalentes al rooibos convencional.'}]},
+
+  {type:'frutal',name:'Apple Strudel',price:34,origin:'Blend',caffeine:'none',
+   desc:'Manzanas, canela y un toque de crema, con el sabor del típico postre vienés.',
+   flavors:['Manzana','Canela','Crema','Postre vienés'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'La pectina de la manzana deshidratada tiene evidencia en salud intestinal y microbiota.'},{ev:'trad',txt:'Infusión frutal 100% natural. Sin cafeína y naturalmente endulzada por las frutas.'}]},
+  {type:'frutal',name:'Fair-Almond',price:34,origin:'Blend',caffeine:'none',
+   desc:'Dulces almendras caramelizadas con un toque de canela.',
+   flavors:['Almendra caramelizada','Canela suave','Dulce','Reconfortante'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'trad',txt:'Sin cafeína, ideal para la noche o para niños. La almendra aporta vitamina E y ácido oleico.'}]},
+  {type:'frutal',name:'Cranberry/Vanille',price:34,origin:'Blend',caffeine:'none',
+   desc:'El ligero sabor ácido de los arándanos perfectamente combinado con vainilla.',
+   flavors:['Arándano ácido','Vainilla','Equilibrado','Frutal elegante'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Los arándanos rojos (cranberry) tienen evidencia sólida en prevención de infecciones urinarias (proantocianidinas tipo A).'},{ev:'solida',txt:'Alta concentración de vitamina C y quercetina antioxidante.'}]},
+  {type:'frutal',name:"Grandma's Garden",price:34,origin:'Blend',caffeine:'none',
+   desc:'Fresas, moras, frambuesas, pasas, manzanas y flores. Un aromático tesoro que nos transporta a los jardines favoritos de nuestra niñez.',
+   flavors:['Bayas silvestres','Moras','Frambuesas','Floral aromático'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Múltiples antocianinas con actividad antioxidante muy documentada (ORAC elevado).'},{ev:'solida',txt:'Vitamina C natural de las frutas. Sin cafeína.'}]},
+  {type:'frutal',name:'Mousse au Vin Rouge',price:34,origin:'Blend',caffeine:'none',
+   desc:'Como un vino especiado de gran cuerpo, esta es una mezcla espectacular. Pruébala helado en verano.',
+   flavors:['Vino tinto especiado','Cuerpo pleno','Sofisticado','Maravillosa frío'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'El hibiscus y las bayas oscuras replican los antocianos del vino tinto sin alcohol ni calorías.'}]},
+  {type:'frutal',name:'Orange Grapefruit Wellness',price:34,origin:'Blend',caffeine:'baja',special:['wellness'],
+   desc:'Revitalizante y refrescante Té verde y cítricos. Enriquecido con vitamina C y gránulos multivitamínicos. Verano, sol y bienestar en tu taza durante todo el año.',
+   flavors:['Cítrico vibrante','Verde suave','Muy refrescante','Vitaminas'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Vitamina C añadida (100% CDR por taza): apoyo documentado al sistema inmune.'},{ev:'solida',txt:'Flavonoides cítricos (hesperidina, naringenina) con evidencia en salud cardiovascular.'}]},
+  {type:'frutal',name:'Mango / Yoghurt',price:34,origin:'Blend',caffeine:'none',
+   desc:'El exótico sabor del mango, con piña, papaya y chips de coco, combinados con yogurt, flores de hibiscus y sutiles matices de bayas silvestres.',
+   flavors:['Mango tropical','Piña','Yogurt cremoso','Hibiscus'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'La papaya deshidratada aporta carotenoides. El hibiscus suma antocianinas.'},{ev:'trad',txt:'Blend tropical. Excelente helado en Lima.'}]},
+  {type:'frutal',name:'Miami-Ice',price:34,origin:'Blend',caffeine:'none',
+   desc:'Esta exquisita mezcla de frutas rojas, manzanas, duraznos y flores; es ideal para tomarse en días de calor.',
+   flavors:['Frutas rojas','Durazno','Floral','Fresco helado'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Frutas rojas: alta capacidad antioxidante (antocianinas, vitamina C). Sin cafeína.'}]},
+  {type:'frutal',name:'Palais Royal',price:34,origin:'Blend',caffeine:'none',
+   desc:'Noble y elegante, reúne el intenso sabor a bayas del bosque, moras y flores de hibiscus.',
+   flavors:['Bayas del bosque','Mora','Hibiscus','Noble y elegante'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'El hibiscus tiene 3 metaanálisis que confirman reducción de presión arterial sistólica (~7 mmHg) con consumo regular.'},{ev:'solida',txt:'Antocianinas de bayas oscuras: muy alta actividad antioxidante.'}]},
+  {type:'frutal',name:'Blood Orange',price:34,origin:'Mediterráneo',caffeine:'none',
+   desc:'Refrescante infusión con naranjas rojas del Mediterráneo.',
+   flavors:['Naranja roja intensa','Mediterráneo','Cítrico vibrante','Refrescante'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'La naranja sanguina contiene antocianinas además de vitamina C (ausentes en naranjas comunes): doble perfil antioxidante.'}]},
+  {type:'frutal',name:'Winter Romance',price:34,origin:'Blend',caffeine:'none',
+   desc:'Su aroma y tradicional sabor a canela evocan acogedoras noches de invierno frente al fuego de una chimenea.',
+   flavors:['Canela cálida','Especiado acogedor','Reconfortante','Invernal'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'prelim',txt:'La canela muestra en estudios preliminares capacidad de reducir glucemia post-comida y efecto antiinflamatorio.'},{ev:'trad',txt:'Canela y especias calientes: uso ancestral en invierno para circulación.'}]},
+  {type:'frutal',name:'Old Love',price:34,origin:'Blend',caffeine:'none',
+   desc:'Colorida selección de frutas para una maravillosa infusión. Evoca el dulce sabor de fresas y frambuesas recién exprimidas, con sutiles toques de ruibarbo.',
+   flavors:['Fresa','Frambuesa','Ruibarbo sutil','Nostálgico'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Antocianinas de fresa y frambuesa. El ruibarbo tiene uso histórico como digestivo.'}]},
+  {type:'frutal',name:'Cherry Banana',price:34,origin:'Blend',caffeine:'none',
+   desc:'Cerezas rojas y dulces bananas, para una infusión frutal deliciosamente fuera de lo común.',
+   flavors:['Cereza','Banana dulce','Frutal inusual','Delicioso'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'Las cerezas tienen uno de los perfiles de antocianinas más estudiados, con evidencia en reducción de marcadores inflamatorios.'}]},
+  {type:'frutal',name:'Arabian Magic',price:34,origin:'Blend',caffeine:'none',
+   desc:'Ciruelas, sauco y pétalos de flores para una misteriosa y mágica experiencia de sabor.',
+   flavors:['Ciruela','Sauco floral','Misterioso','Pétalos de flores'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'El sauco (Sambucus nigra) tiene evidencia sólida en reducción de duración de resfriados y gripe (metaanálisis 2016).'},{ev:'solida',txt:'Las ciruelas aportan sorbitol (digestivo natural) y antioxidantes fenólicos.'}]},
+  {type:'frutal',name:'Jamaica Rum',price:34,origin:'Blend',caffeine:'none',
+   desc:'Zarzamoras, frambuesas, sauco y fresas, en un blend de fresco y lujoso carácter, aromatizado con ron y exótica vainilla.',
+   flavors:['Bayas silvestres','Ron aromático','Vainilla','Festivo y lujoso'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Bayas oscuras: antocianinas. Sauco: inmunomodulador documentado. Sin alcohol real.'}]},
+  {type:'frutal',name:'Bora Bora',price:34,origin:'Blend',caffeine:'none',
+   desc:'Blend frutal con acento de fresas y mangos. Hace justicia a su nombre con los sabores y colores de la cálida isla de los mares del sur.',
+   flavors:['Fresa','Mango tropical','Verano','Colores brillantes'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Vitamina C de la fresa + mangiferina del mango. Sin cafeína, muy hidratante y aromático.'}]},
+  {type:'frutal',name:'Pear Cinnamon',price:34,origin:'Blend',caffeine:'none',
+   desc:'Celestial composición de frutas y especias, que combina varios ingredientes y sabores. Su gusto balanceado, proviene principalmente de peras jugosas y maduras, y del dulce toque de la canela.',
+   flavors:['Pera madura jugosa','Canela dulce','Celestial','Equilibrado'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'prelim',txt:'La pera contiene ácido clorogénico y fibra soluble (pectina). La canela muestra evidencia preliminar en glucemia.'},{ev:'trad',txt:'Combinación clásica de otoño-invierno en la repostería europea.'}]},
+  {type:'frutal',name:"Mango'n Friends",price:34,origin:'Blend',caffeine:'none',
+   desc:'Riquísimo blend de mango, naranja y piña.',
+   flavors:['Mango','Naranja','Piña','Tropical vibrante'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Vitamina C natural de naranja y piña. Mangiferina del mango. Sin cafeína.'}]},
+  {type:'frutal',name:'Smooth Angel',price:34,origin:'Blend',caffeine:'none',
+   desc:'Toda una tentación, este delicioso blend frutal combina el sabor de naranjas recién exprimidas con la cremosidad y la dulzura de un helado de vainilla.',
+   flavors:['Naranja cremosa','Vainilla helado','Tentador','Muy suave'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Naranja + vainilla: vitamina C + vainillina antioxidante. Sin cafeína, perfecto de noche.'}]},
+
+  {type:'ayurveda',name:'Yoga Tea — Blend de Especias',price:34,origin:'Blend ayurvédico',caffeine:'none',
+   desc:'Notable combinación de especias: canela, clavo de olor, jengibre, pimienta negra, cardamomo y pétalos de espino blanco.',
+   flavors:['Especiado clásico','Canela','Jengibre','Tradicional ayurvédico'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'El jengibre tiene evidencia sólida en antiinflamación, náuseas y apoyo digestivo en numerosos estudios clínicos.'},{ev:'solida',txt:'El cardamomo tiene estudios en hipertensión leve (3 g/día, 12 semanas) que muestran reducción de PA.'},{ev:'trad',txt:'La base del chai medicinal ayurvédico. 3000 años de uso documentado en India para equilibrar los doshas.'}]},
+  {type:'ayurveda',name:'Stimulating Tea',price:34,origin:'Blend ayurvédico',caffeine:'none',special:['wellness'],
+   desc:'Jengibre, cardamomo, pepitas de cilantro, cúrcuma, clavo de olor y nuez moscada son la base de esta intensa combinación ayurvédica. Fuertemente especiado y de efectos revitalizantes. No contiene cafeína.',
+   flavors:['Muy especiado','Cúrcuma terrosa','Revitalizante','Estimulante sin cafeína'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'La cúrcuma (curcumina): más de 3000 estudios. Antiinflamatorio con múltiples vías de acción documentadas.'},{ev:'solida',txt:'La piperina aumenta la biodisponibilidad de la curcumina hasta 20 veces (sinergia documentada).'},{ev:'trad',txt:"Fórmula 'Trikatu' ayurvédica para activar el agni (fuego digestivo)."}]},
+  {type:'ayurveda',name:'Anti Strain',price:34,origin:'Blend ayurvédico',caffeine:'none',special:['wellness'],
+   desc:'Fórmula anti stress. Refrescante y revitalizante blend de canela, regaliz, jengibre, hinojo y cáscaras de naranja.',
+   flavors:['Cítrico suave','Especiado suave','Reconfortante','Relajante'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'El regaliz (glicirrizina) inhibe el cortisol-reductasa: mecanismo de adaptación al estrés documentado. No usar en exceso si hay HTA.'},{ev:'solida',txt:'El hinojo (anetol) es espasmolítico con evidencia clínica en cólicos y digestión.'},{ev:'prelim',txt:'La combinación de especias adaptógenas: evidencia acumulada en medicina ayurvédica y estudios modernos emergentes.'}]},
+  {type:'ayurveda',name:'Fasting Tea',price:34,origin:'Blend ayurvédico',caffeine:'baja',
+   desc:'De sabor intenso, especiado y floral, combina magníficamente las notas frescas del lemon grass con hierba mate, cáscara de rosa mosqueta, jengibre, cardamomo, pimienta negra, albahaca, pétalos de rosa y manzanilla. Ideal para tiempos de moderación en la alimentación o ayuno.',
+   flavors:['Especiado y floral','Intenso y complejo','Lemongrass','Muy aromático'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'Rosa mosqueta: una de las mayores fuentes vegetales de vitamina C (hasta 400 mg/100g de fruto seco).'},{ev:'solida',txt:'La manzanilla tiene efecto ansiolítico con evidencia clínica (apigenina). El mate aporta energía suave.'},{ev:'trad',txt:'Fórmula para períodos de modulación alimentaria. Arraigada en la medicina ayurvédica.'}]},
+  {type:'ayurveda',name:'Balance Tea',price:34,origin:'Blend ayurvédico',caffeine:'none',
+   desc:'Calmante y equilibrador. Según las enseñanzas ayurvédicas esta infusión de especias, regaliz, hinojo, rosas y jengibre lo hará sentirse muy bien. Su sabor es dulce y suave, con acentos florales.',
+   flavors:['Dulce suave','Floral de rosa','Especiado leve','Muy equilibrado'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'Hinojo + regaliz + jengibre: fórmula digestiva clásica con evidencia en digestión, inflamación y colon irritable.'},{ev:'trad',txt:"'Balance' apunta al equilibrio de Vata-Pitta-Kapha. Uso holístico de las especias ayurvédicas."}]},
+
+  {type:'herbal',name:'Cool Mint',price:34,origin:'Blend',caffeine:'none',
+   desc:'Menta dulce y limón, con regaliz, hierba luisa y pedacitos de manzana. Una experiencia única.',
+   flavors:['Menta','Limón','Manzana','Muy refrescante'],
+   brew:{temp:'100 °C',steep:'5–8 min',qty:'1.5 cdta.',reuse:'1–2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'La menta piperita (mentol) tiene evidencia sólida en SII: 3 metaanálisis muestran reducción significativa de dolor abdominal.'},{ev:'solida',txt:'El mentol actúa sobre canales TRPM8: mecanismo molecular del efecto refrescante documentado.'},{ev:'trad',txt:'La hierba luisa (cedrón) es la infusión digestiva más popular del Perú.'}]},
+  {type:'herbal',name:'Moroccan Nana Mint',price:34,origin:'Marruecos',caffeine:'baja',
+   desc:'Un clásico de Marruecos. Menta con Té verde, refrescante e ideal para calmar la sed.',
+   flavors:['Menta intensa','Verde de fondo','Clásico marroquí','Muy refrescante'],
+   brew:{temp:'80 °C',steep:'3–5 min',qty:'1.5 cdta.',reuse:'2–3 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'Menta: digestivo y antiespástico intestinal. El té verde añade antioxidantes y cafeína leve.'},{ev:'trad',txt:'El té de menta es la bebida nacional de Marruecos. Ritual de hospitalidad con siglos de historia.'}]},
+  {type:'herbal',name:'Camomille',price:34,origin:'Blend',caffeine:'none',
+   desc:'Flores de manzanilla secas.',
+   flavors:['Manzanilla pura','Floral suave','Calmante','Muy delicada'],
+   brew:{temp:'100 °C',steep:'5–8 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Posible'},
+   health:[{ev:'solida',txt:'La apigenina de la manzanilla se une al receptor GABA-A: mecanismo ansiolítico documentado.'},{ev:'solida',txt:'Estudios clínicos muestran mejora significativa del sueño y reducción de ansiedad generalizada leve (J Clin Psychopharmacol, 2009).'},{ev:'trad',txt:'La manzanilla es la planta medicinal más consumida del mundo.'}]},
+  {type:'herbal',name:'Lemon Grass',price:34,origin:'Blend',caffeine:'none',
+   desc:'De la familia de la hierba luisa, conocida también como Citronella.',
+   flavors:['Citronella','Limón herbal','Fresco suave','Muy delicado'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'Excelente'},
+   health:[{ev:'prelim',txt:'El citral (componente principal) tiene estudios en actividad antimicrobiana y antifúngica in vitro.'},{ev:'trad',txt:'Ingrediente frecuente en cocina tailandesa e infusiones de Asia y América Latina.'}]},
+  {type:'herbal',name:'Free & Easy',price:34,origin:'Blend',caffeine:'none',special:['wellness'],
+   desc:'Semillas de hinojo, manzanilla, flores y cáscaras de naranja, flores de lima, hojas de fresas salvajes, manzanas, jengibre, clavo y canela. Un extraordinario placer.',
+   flavors:['Extraordinariamente complejo','Digestivo','Especiado frutal','Único'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'Hinojo + manzanilla: sinergia digestiva con evidencia en dismotilidad gastrointestinal.'},{ev:'solida',txt:'El jengibre añade el tercer pilar digestivo: refuerza el vaciado gástrico y reduce náuseas.'}]},
+  {type:'herbal',name:'Fennel Aniseed',price:34,origin:'Blend',caffeine:'none',
+   desc:'Delicado blend de semillas de hinojo, anís y comino del prado (caraway seed). Suave, dulce y ligeramente especiada, esta armónica combinación es sumamente digestiva y placentera.',
+   flavors:['Anís suave','Hinojo dulce','Digestivo','Armónico'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'El anetol (hinojo, anís) es espasmolítico con ensayos clínicos positivos en SII y cólico infantil.'},{ev:'solida',txt:'La alcaravea (carvona) tiene estudios específicos en dispepsia funcional y flatulencia.'},{ev:'trad',txt:'Las tres semillas forman la base de los digestivos europeos más tradicionales. Reconocidas por la EMA.'}]},
+  {type:'herbal',name:'Sweet Melissa',price:34,origin:'Blend',caffeine:'none',
+   desc:'Relajante y digestivo blend de melissa, lemon grass, manzana, cáscara de naranja, mirto limón y hojas de mora. ¡Realmente espectacular!',
+   flavors:['Melissa herbal','Limón suave','Manzana','Espectacular'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'La melissa (toronjil) tiene evidencia clínica en reducción de ansiedad y mejora de la calidad de sueño (Nutrients 2019, n=100).'},{ev:'solida',txt:'El ácido rosmarínico de la melissa inhibe la degradación del GABA: mecanismo ansiolítico documentado.'},{ev:'trad',txt:'La toronjil o melissa es la planta tranquilizante más popular de Europa y muy usada en Perú.'}]},
+  {type:'herbal',name:'Green Ginger',price:34,origin:'Blend',caffeine:'none',
+   desc:'Espectacular combinación de jengibre, romero y hojas de verbena.',
+   flavors:['Jengibre vivo','Romero herbal','Verbena','Vigorizante'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1 vez',helado:'No recomendado'},
+   health:[{ev:'solida',txt:'El jengibre tiene evidencia sólida como antiinflamatorio y antiemético.'},{ev:'prelim',txt:'El romero (ácido carnosídico) tiene estudios en neuroprotección y mejora de memoria a corto plazo.'},{ev:'trad',txt:'Romero y verbena: plantas de uso milenario en Europa mediterránea para tonificación.'}]},
+  {type:'herbal',name:'Brazilian Mate',price:34,origin:'Brasil',caffeine:'baja',
+   desc:'Mate brasileño. La yerba mate (Ilex paraguariensis) es la bebida social por excelencia del sur de América.',
+   flavors:['Herbáceo terroso','Amargo suave','Energizante','Característico'],
+   brew:{temp:'75–80 °C',steep:'3–5 min',qty:'1.5 cdta.',reuse:'2–3 veces',helado:'Posible'},
+   health:[{ev:'solida',txt:'El mate contiene cafeína, teobromina y ácido clorogénico: estimulación más suave y sostenida que el café.'},{ev:'prelim',txt:'Estudios (EJCN 2011) asocian consumo habitual de mate con reducción del LDL e inhibición de la lipasa pancreática.'},{ev:'trad',txt:'La yerba mate es la bebida social por excelencia de Argentina, Uruguay, Paraguay y sur de Brasil. Uso ancestral guaraní.'}]},
+  {type:'herbal',name:'Hibiscus Blossoms',price:34,origin:'México / Egipto',caffeine:'none',
+   desc:'Capullos de flor de hibiscus, para disfrutarse puros o combinados con frutas. Su infusión se conoce como "Agua de Jamaica" en México, y como "karkadeh" en Egipto.',
+   flavors:['Ácido vibrante','Frambuesa-jamaica','Muy rojo','Color rubí intenso'],
+   brew:{temp:'100 °C',steep:'8–10 min',qty:'1.5 cdta.',reuse:'1–2 veces',helado:'Excelente'},
+   health:[{ev:'solida',txt:'3 metaanálisis confirman reducción de presión arterial sistólica (~7 mmHg) con consumo regular.'},{ev:'solida',txt:'Muy alto en vitamina C y antocianinas (delfinidina, cianidina). ORAC entre los más altos del reino vegetal.'},{ev:'solida',txt:'Efecto diurético leve documentado: útil en retención de líquidos.'}]},
+];
+
+let aT='all',aC='all',aP='all',aS='',curT=null;
+const cart=new Map();
+
+function pg(p){return p<=34?'eco':p<=40?'mid':'prem';}
+function filtered(){
+  const q=aS.toLowerCase();
+  return TEAS.filter(t=>{
+    if(aT!=='all'&&t.type!==aT)return false;
+    if(aC!=='all'&&t.caffeine!==aC)return false;
+    if(aP!=='all'&&pg(t.price)!==aP)return false;
+    if(q&&!t.name.toLowerCase().includes(q)&&!t.desc.toLowerCase().includes(q)&&!(t.flavors||[]).join(' ').toLowerCase().includes(q)&&!t.origin.toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+
+function renderGrid(){
+  const list=filtered();
+  document.getElementById('cnt').textContent=list.length;
+  const wrap=document.getElementById('gc');
+  if(!list.length){
+    wrap.innerHTML='<div class="grid"><div class="empty-s"><div style="font-size:28px;opacity:.25">☁</div><p>Sin resultados &mdash; prueba otros filtros</p></div></div>';
+    return;
+  }
+  let html='',last=null;
+  list.forEach(t=>{
+    const tc=TC[t.type];
+    if(t.type!==last){
+      if(last!==null)html+='</div>';
+      html+=`<div class="sh"><span class="sdot" style="background:${tc.stripe}"></span><span class="sname">${tc.label}</span><span class="sline"></span></div><div class="grid">`;
+      last=t.type;
+    }
+    const isA=curT&&curT.name===t.name;
+    const inC=cart.has(t.name);
+    const sp=(t.special||[]).map(s=>`<span class="spbadge">${s}</span>`).join('');
+    const shortDesc=t.desc.length>72?t.desc.substring(0,72)+'…':t.desc;
+    html+=`<div class="card${isA?' active':''}${inC?' in-cart':''}" onclick="selectTea('${t.name.replace(/'/g,"\\'")}')">
+      <div class="cstripe" style="background:${tc.stripe}"></div>
+      <div class="cbody">
+        <div class="ctype" style="color:${tc.stripe}">${tc.label}</div>
+        <div class="cname">${t.name}</div>
+        <div class="cdesc">${shortDesc}</div>
+        <div class="cfoot">
+          <div class="cprice">S/.${t.price}</div>
+          <div class="cbadges">
+            <span class="cafbadge ${CL[t.caffeine]}">${CT[t.caffeine]}</span>
+            ${sp}
+          </div>
+        </div>
+      </div>
+      <div class="check-mark">✓</div>
+    </div>`;
+  });
+  if(last!==null)html+='</div>';
+  wrap.innerHTML=html;
+}
+
+function selectTea(name){
+  const t=TEAS.find(x=>x.name===name);
+  if(!t)return;
+  curT=t;
+  renderGrid();
+  showPanel(t);
+}
+
+function showPanel(t){
+  const tc=TC[t.type];
+  document.getElementById('panelPh').style.display='none';
+  const det=document.getElementById('panelDet');
+  det.classList.add('show');
+
+  document.getElementById('pdBanner').style.background=tc.stripe;
+  document.getElementById('pdType').textContent=tc.label;
+  document.getElementById('pdType').style.color=tc.stripe;
+  document.getElementById('pdName').textContent=t.name;
+
+  const tags=[
+    `<span class="ptag" style="background:${CL[t.caffeine]==='caf-alta'?'#fce8e8':CL[t.caffeine]==='caf-media'?'#fef3e2':CL[t.caffeine]==='caf-baja'?'#eaf5e8':'#e6f3ef'};border:none;color:${CL[t.caffeine]==='caf-alta'?'#8b1a1a':CL[t.caffeine]==='caf-media'?'#7a4500':CL[t.caffeine]==='caf-baja'?'#2a5a1a':'#0a4a35'}">${CT[t.caffeine]}</span>`,
+    `<span class="ptag">${t.origin}</span>`,
+    `<span class="ptag">S/.${t.price} / 50g</span>`,
+    ...(t.special||[]).map(s=>`<span class="ptag" style="background:#eeedfe;border-color:#afa9ec;color:#534ab7">${s}</span>`)
+  ];
+  document.getElementById('pdTags').innerHTML=tags.join('');
+  document.getElementById('pdDesc').textContent=t.desc;
+  document.getElementById('pdFlavors').innerHTML=(t.flavors||[]).map(f=>`<span class="fchip">${f}</span>`).join('');
+
+  const b=t.brew;
+  document.getElementById('pdBrew').innerHTML=`
+    <div class="brow"><div class="blab">Temperatura</div><div class="bval">${b.temp}</div></div>
+    <div class="brow"><div class="blab">Reposo</div><div class="bval">${b.steep}</div></div>
+    <div class="brow"><div class="blab">Cantidad</div><div class="bval">${b.qty} / 250 ml</div></div>
+    <div class="brow"><div class="blab">Reusos en tetera</div><div class="bval acc">${b.reuse}</div></div>
+    <div class="brow"><div class="blab">Té helado</div><div class="bval">${b.helado}</div></div>
+    <div class="brow"><div class="blab">Agua</div><div class="bval">Filtrada, baja en calcio</div></div>`;
+
+  document.getElementById('pdHealth').innerHTML=(t.health||[]).map(h=>`
+    <div class="evrow">
+      <span class="evbadge ${EV[h.ev].cls}">${EV[h.ev].lbl}</span>
+      <span class="evtext">${h.txt}</span>
+    </div>`).join('');
+
+  const btn=document.getElementById('pdAdd');
+  btn.textContent=cart.has(t.name)?'✓ En mi lista — Quitar':'+ Añadir a mi lista';
+  btn.style.background=cart.has(t.name)?'#5a4e3a':'';
+}
+
+document.getElementById('pdClose').addEventListener('click',function(){
+  curT=null;
+  document.getElementById('panelPh').style.display='';
+  document.getElementById('panelDet').classList.remove('show');
+  renderGrid();
+});
+
+document.getElementById('pdAdd').addEventListener('click',function(){
+  if(!curT)return;
+  if(cart.has(curT.name)){cart.delete(curT.name);}
+  else{cart.set(curT.name,curT);}
+  updateCart();
+  showPanel(curT);
+  renderGrid();
+});
+
+function updateCart(){
+  const n=cart.size;
+  document.getElementById('cartN').textContent=n;
+  const tot=[...cart.values()].reduce((s,t)=>s+t.price,0);
+  document.getElementById('cartTotal').textContent='S/.'+tot;
+  const items=document.getElementById('cartItems');
+  if(!n){items.innerHTML='<div class="cdempty">Aún no has seleccionado ningún té.</div>';return;}
+  items.innerHTML=[...cart.values()].map(t=>{
+    const tc=TC[t.type];
+    return `<div class="cditem">
+      <span class="cdd" style="background:${tc.stripe}"></span>
+      <div class="cdi"><div class="cdn">${t.name}</div><div class="cdt">${tc.label}</div></div>
+      <div class="cdp">S/.${t.price}</div>
+      <button class="cdrm" onclick="removeCart('${t.name.replace(/'/g,"\\'")}')">×</button>
+    </div>`;
+  }).join('');
+}
+
+function removeCart(name){
+  cart.delete(name);
+  updateCart();
+  if(curT&&curT.name===name)showPanel(curT);
+  renderGrid();
+}
+
+document.getElementById('cartBtn').addEventListener('click',function(){
+  document.getElementById('cartDr').classList.add('open');
+  document.getElementById('cartOv').classList.add('open');
+});
+function closeCart(){
+  document.getElementById('cartDr').classList.remove('open');
+  document.getElementById('cartOv').classList.remove('open');
+}
+document.getElementById('cartClose').addEventListener('click',closeCart);
+document.getElementById('cartOv').addEventListener('click',closeCart);
+
+document.querySelectorAll('#typeBar .fc').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#typeBar .fc').forEach(function(x){x.classList.remove('on');});
+    c.classList.add('on');
+    aT=c.dataset.t;
+    renderGrid();
+  });
+});
+document.querySelectorAll('.sfbar .sc[data-c]').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.sfbar .sc[data-c]').forEach(function(x){x.classList.remove('on');});
+    c.classList.add('on');
+    aC=c.dataset.c;
+    renderGrid();
+  });
+});
+document.querySelectorAll('.sfbar .sc[data-p]').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.sfbar .sc[data-p]').forEach(function(x){x.classList.remove('on');});
+    c.classList.add('on');
+    aP=c.dataset.p;
+    renderGrid();
+  });
+});
+document.getElementById('srch').addEventListener('input',function(e){
+  aS=e.target.value;
+  renderGrid();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeCart();});
+
+updateCart();
+renderGrid();
+</script>
+</body>
+</html>
